@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PET B1 – Relative Clauses</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+margin:40px;
+background:#f8f9fb;
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.logo{
+max-width:150px;
+display:block;
+margin:0 auto 10px auto;
+}
+
+h1{
+margin-bottom:5px;
+}
+
+.center-name{
+font-size:20px;
+font-weight:bold;
+}
+
+.teacher-name{
+color:#555;
+}
+
+.correct{
+color:green;
+}
+
+.incorrect{
+color:red;
+}
+
+input{
+padding:6px;
+width:60%;
+margin-top:4px;
+}
+
+button{
+margin-top:25px;
+padding:12px;
+font-size:18px;
+cursor:pointer;
+}
+
+.result{
+margin-top:25px;
+font-size:19px;
+font-weight:bold;
+}
+
+.feedback{
+margin-top:8px;
+font-size:14px;
+color:#444;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0 0 6px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<img class="logo" src="capilogo.png">
+
+<div class="center-name">
+Centro Académico Privado de Inglés
+</div>
+
+<div class="teacher-name">
+Profesor: Sergio Espinosa de Dios
+</div>
+
+<h1>PET B1 – Relative Clauses Practice</h1>
+
+</div>
+
+<form id="quiz">
+
+<div class="section">
+<h2>Part 1 – Relative Pronouns</h2>
+
+<p>1. That’s the girl <input id="q1"><span id="f1" class="feedback"></span></p>
+<p>2. This is the café <input id="q2"><span id="f2"></span></p>
+<p>3. She has a friend <input id="q3"><span id="f3"></span></p>
+<p>4. The book <input id="q4"><span id="f4"></span></p>
+<p>5. The town <input id="q5"><span id="f5"></span></p>
+</div>
+
+<div class="section">
+<h2>Part 2 – Non-defining Relative Clauses</h2>
+
+<p>6. My brother, <input id="q6"> lives in London, is a doctor.<span id="f6"></span></p>
+<p>7. Paris, <input id="q7"> is beautiful, is very expensive.<span id="f7"></span></p>
+</div>
+
+<div class="section">
+<h2>Part 3 – Omit the Relative (write omit / no)</h2>
+
+<p>8. The book that I bought → <input id="q8"><span id="f8"></span></p>
+<p>9. The girl who is talking → <input id="q9"><span id="f9"></span></p>
+<p>10. The film that we saw → <input id="q10"><span id="f10"></span></p>
+</div>
+
+<button type="button" onclick="checkAnswers()">
+✅ Check Answers
+</button>
+
+<div class="result" id="result"></div>
+
+</form>
+
+<script>
+
+function checkAnswers(){
+
+let answers={
+q1:["who","that"],
+q2:["where"],
+q3:["whose"],
+q4:["which","that"],
+q5:["where"],
+q6:["who"],
+q7:["which"],
+q8:["omit"],
+q9:["no"],
+q10:["omit"]
+};
+
+/* Justifications B1 level */
+let explanations={
+q1:"Use WHO/THAT because 'girl' is a person (subject relative clause).",
+q2:"Use WHERE because 'café' is a place.",
+q3:"Use WHOSE to show possession (his/her father).",
+q4:"Use WHICH or THAT for objects.",
+q5:"Use WHERE because it is a location.",
+q6:"Non-defining clauses need commas → WHO is correct.",
+q7:"Non-defining clause → WHICH is used for things.",
+q8:"Object relative pronoun can be omitted.",
+q9:"Relative pronoun cannot be omitted because it is the subject.",
+q10:"Object relative pronoun can be omitted."
+};
+
+let score=0;
+let total=10;
+
+for(let key in answers){
+
+let input=document.getElementById(key);
+let feedback=document.getElementById("f"+key.substring(1));
+
+let user=input.value.trim().toLowerCase();
+
+if(answers[key].includes(user)){
+score++;
+input.className="correct";
+feedback.innerHTML=" ✔ Correct";
+feedback.style.color="green";
+}else{
+input.className="incorrect";
+feedback.innerHTML=" ✘ "+explanations[key];
+feedback.style.color="red";
+}
+
+}
+
+let level="";
+
+if(score>=9) level="🌟 Distinction";
+else if(score>=7) level="👍 Pass";
+else level="📘 Keep practising";
+
+document.getElementById("result").innerHTML=
+"Score: "+score+" / "+total+"<br>"+level;
+
+}
+
+</script>
+
+</body>
+</html>
